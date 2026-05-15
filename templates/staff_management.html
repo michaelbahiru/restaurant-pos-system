@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- CRITICAL: This tag makes the page scale correctly on mobile devices -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --bg: #f8fafc;
+            --text: #1e293b;
+        }
+
+        body {
+            font-family: -apple-system, system-ui, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h2, h3 { color: var(--primary); }
+
+        /* Form Improvements */
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        input, select, button {
+            width: 100%; /* Full width on mobile */
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box; /* Ensures padding doesn't break width */
+            font-size: 16px; /* Prevents iOS auto-zoom on focus */
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Responsive Table */
+        .table-container {
+            overflow-x: auto; /* Adds horizontal scroll if table is too wide */
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px; /* Ensures it doesn't look squashed */
+        }
+
+        th, td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th { background-color: #f1f5f9; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Staff Management</h2>
+
+    <h3>Add New Staff</h3>
+    <form method="POST">
+        <input type="text" name="first_name" placeholder="Full Name" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <select name="role">
+            <option>Manager</option>
+            <option>Waiter</option>
+            <option>Kitchen</option>
+        </select>
+        <button type="submit">Add Staff</button>
+    </form>
+
+    <hr style="margin: 30px 0; border: 0; border-top: 1px solid #cbd5e1;">
+
+    <h3>Existing Staff</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in staff %}
+                <tr>
+                    <td>{{ s[0] }}</td>
+                    <td>{{ s[1] }}</td>
+                    <td>{{ s[3] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
+
+
+
+
+<!--<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Management</title>
+</head>
+<body>
+
+<h2>Staff Management</h2>
+
+<h3>Add New Staff</h3>
+
+<form method="POST">
+    <input type="text" name="first_name" placeholder="Name" required><br><br>
+
+    <input type="password" name="password" placeholder="Password" required><br><br>
+
+    <select name="role">
+        <option>Manager</option>
+        <option>Waiter</option>
+        <option>Kitchen</option>
+    </select><br><br>
+
+    <button type="submit">Add Staff</button>
+</form>
+
+<hr>
+
+<h3>Existing Staff</h3>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Role</th>
+    </tr>
+
+    {% for s in staff %}
+    <tr>
+        <td>{{ s[0] }}</td>
+        <td>{{ s[1] }}</td>
+        <td>{{ s[3] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
+-->

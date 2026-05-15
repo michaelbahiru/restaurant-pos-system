@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <!-- ሞባይል ላይ በትክክል እንዲታይ የሚያደርግ -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Order Status</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px; /* በዴስክቶፕ ላይ በጣም እንዳይሰፋ */
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column; /* አንዱ ከሌላው በታች እንዲሆን */
+            gap: 10px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        input[type="number"] {
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px; /* ኪቦርድ ሲከፈት እንዳይጎላ (Zoom እንዳያደርግ) */
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:active {
+            transform: scale(0.98); /* ሲነካ ትንሽ እንዲቀንስ (FeedBack) */
+        }
+
+        .status-result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f1f5f9;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        hr {
+            margin: 25px 0;
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Check Order Status</h2>
+
+    <form method="POST">
+        <label>Enter Order ID:</label>
+        <input type="number" name="order_id" placeholder="e.g. 12345" required>
+        <button type="submit">Check Status</button>
+        <a href="/menu" 
+        style="
+        display: inline-flex;
+        align-items: center;
+        justify-content: center; padding: 12px 24px; background-color: #2563eb;
+        color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;
+        font-family: sans-serif; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); transition: background-color 0.2s;
+        border: none; cursor: pointer; margin: 10px 0; ">
+        🍽 Back to Menu </a>
+        <a href="/login" 
+        style="
+        display: inline-flex;
+        align-items: center;
+        justify-content: center; padding: 12px 24px; background-color: #2563eb;
+        color: white; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 16px;
+        font-family: sans-serif; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); transition: background-color 0.2s;
+        border: none; cursor: pointer; margin: 10px 0; ">
+        🍽 Back to POS </a>
+
+    {% if status %}
+    <hr>
+    <div class="status-result">
+        <p style="margin: 0;">Order ID: <strong>#{{ order_id }}</strong></p>
+        <p style="margin: 10px 0 0 0;">Status: <span style="color: var(--primary-color); font-weight: bold;">{{ status }}</span></p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
+
+
+
+
+
+
+<!--
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Check Order Status</title>
+</head>
+<body>
+
+<h2>Check Order Status</h2>
+
+<form method="POST">
+    Enter Order ID:
+    <input type="number" name="order_id" required>
+    <button type="submit">Check</button>
+</form>
+
+<hr>
+
+{% if status %}
+<p>
+    Order ID: {{ order_id }} <br>
+    Status: <strong>{{ status }}</strong>
+</p>
+{% endif %}
+
+</body>
+</html>
+-->

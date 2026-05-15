@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Management</title>
+    <style>
+        /* ጠቅላላ ገጽታ */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        h2, h3 { color: #2c3e50; text-align: center; }
+
+        /* ፎርሞች (Forms) */
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box; /* padding ስፋቱን እንዳይጨምረው */
+            font-size: 16px; /* ለሞባይል ዙም እንዳያደርግ */
+        }
+
+        button {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover { background-color: #2980b9; }
+
+        /* የማጣሪያ (Filter) ፎርም */
+        .filter-form {
+            display: flex;
+            gap: 10px;
+            background: transparent;
+            box-shadow: none;
+            padding: 0;
+        }
+        .filter-form button { width: auto; flex-shrink: 0; }
+
+        /* ሰንጠረዥ (Table) - ለሞባይል ምቹ የሆነ */
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th { background-color: #ecf0f1; color: #7f8c8d; }
+
+        /* ድርጊቶች (Actions) */
+        .btn-link {
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            display: inline-block;
+            margin: 2px;
+        }
+        .edit-btn { background: #f39c12; color: white; }
+        .toggle-btn { background: var(--primary-color); color: white; }
+
+        /* ለሞባይል ስክሪን የተለየ አቀማመጥ (Responsive) */
+        @media screen and (max-width: 600px) {
+            /* ቴብሉን ወደ ካርድ መቀየር */
+            table, thead, tbody, th, td, tr { display: block; }
+            thead tr { display: none; } /* ርዕሱን ደብቅ */
+            tr { margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; }
+            td {
+                text-align: right;
+                padding-left: 50%;
+                position: relative;
+                border-bottom: 1px solid #eee;
+            }
+            td:before {
+                content: attr(data-label);
+                position: absolute;
+                left: 15px;
+                width: 45%;
+                font-weight: bold;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Menu Management</h2>
+
+    <h3>Add New Menu Item</h3>
+    <form method="POST">
+        <input type="text" name="name" placeholder="Item Name" required>
+        <input type="text" name="description" placeholder="Description">
+        <select name="category" required>
+            <option value="Main">Main</option>
+            <option value="Appetizer">Appetizer</option>
+            <option value="Side Dishes">Side Dishes</option>
+            <option value="Desserts">Desserts</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Hot Drinks">Hot Drinks</option>
+
+            
+        </select>
+        <input type="number" step="0.01" name="price" placeholder="Price (ETB)" required>
+        <select name="available">
+            <option value="1">Available</option>
+            <option value="0">Not Available</option>
+        </select>
+        <button type="submit">Add Item</button>
+    </form>
+
+    <hr>
+
+    <h3>Filter by Category</h3>
+    <form method="GET" class="filter-form">
+        <select name="category">
+            <option value="">All Categories</option>
+            <option value="Main">Main</option>
+            <option value="Appetizer">Appetizer</option>
+            <option value="Side Dishes">Side Dishes</option>
+            <option value="Cakes">Cakes</option>
+            <option value="Desserts">Desserts</option>
+            <option value="Drinks">Drinks</option>
+            <option value="Hot Drinks">Hot Drinks</option>
+        </select>
+        <button type="submit">Filter</button>
+    </form>
+
+    <h3>Added Menu Items</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td data-label="Name">{{ item[1] }}</td>
+                    <td data-label="Category">{{ item[3] }}</td>
+                    <td data-label="Price">{{ item[4] }} ETB</td>
+                    <td data-label="Status">
+                        {% if item[5] %}
+                            <span style="color: var(--secondary-color); font-weight:bold;">Available</span>
+                        {% else %}
+                            <span style="color: var(--danger-color); font-weight:bold;">Not Available</span>
+                        {% endif %}
+                    </td>
+                    <td data-label="Actions">
+                        <a href="/edit_menu/{{ item[0] }}" class="btn-link edit-btn">Edit</a>
+                        <a href="/toggle_menu/{{ item[0] }}" class="btn-link toggle-btn">Toggle</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menu Management</title>
+</head>
+<body>
+
+<h2>Menu Management</h2>
+
+<h3>Add New Menu Item</h3>
+
+<form method="POST">
+
+    <input type="text" name="name" placeholder="Item Name" required><br><br>
+
+    <input type="text" name="description" placeholder="Description"><br><br>
+
+    <select name="category" required>
+        <option value="Main">Main</option>
+        <option value="Drinks">Drinks</option>
+        <option value="Cakes">Cakes</option>
+        <option value="Appetizer">Appetizer</option>
+    </select><br><br>
+
+    <input type="number" step="0.01" name="price" placeholder="Price" required><br><br>
+
+    <select name="available">
+        <option value="1">Available</option>
+        <option value="0">Not Available</option>
+    </select><br><br>
+
+    <button type="submit">Add Item</button>
+
+</form>
+
+<hr>
+
+<h3>Filter by Category</h3>
+
+<form method="GET">
+    <select name="category">
+        <option value="">All</option>
+        <option value="Main">Main</option>
+        <option value="Drinks">Drinks</option>
+        <option value="Cakes">Cakes</option>
+        <option value="Appetizer">Appetizer</option>
+    </select>
+
+    <button type="submit">Filter</button>
+</form>
+
+<hr>
+
+<h3>Added Menu Items</h3>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>{{ item[1] }}</td>
+        <td>{{ item[3] }}</td>
+        <td>{{ item[4] }}</td>
+        <td>
+            {% if item[5] %}
+                Available
+            {% else %}
+                Not Available
+            {% endif %}
+        </td>
+        <td>
+            <a href="/edit_menu/{{ item[0] }}">Edit</a>
+            |
+            <a href="/toggle_menu/{{ item[0] }}">
+                Toggle Status
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>
+-->

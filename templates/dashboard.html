@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --bg: #f0f2f5;
+            --white: #ffffff;
+            --text: #333;
+            --danger: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+        }
+
+        /* Header Styling */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        /* User Info Section */
+        .user-info {
+            background: var(--white);
+            margin: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .user-info h3 { margin: 5px 0; color: var(--primary); }
+        .role-badge {
+            background: #e1f5fe;
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        /* Grid Layout for Modules */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            padding: 15px;
+            list-style: none;
+            margin: 0;
+        }
+
+        .module-grid li {
+            background: var(--white);
+            border-radius: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+        }
+
+        .module-grid li:active {
+            transform: scale(0.95);
+        }
+
+        .module-grid a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 25px 10px;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        /* Icon Placeholder (Emoji used for simplicity) */
+        .module-grid a::before {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        /* Specific Icons for each link */
+        a[href="/add_menu"]::before { content: "➕"; }
+        a[href="/menu"]::before { content: "📋"; }
+        a[href="/pos"]::before { content: "💻"; }
+        a[href="/kds"]::before { content: "🍳"; }
+        a[href="/payment"]::before { content: "💳"; }
+        a[href="/report"]::before { content: "📊"; }
+        a[href="/createacc"]::before { content: "👤"; }
+        a[href="/status"]::before { content: "🔔"; }
+
+        /* Logout Button */
+        .logout-container {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logout-btn {
+            background-color: var(--danger);
+            color: white;
+            text-decoration: none;
+            padding: 12px 40px;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Tablet and Desktop Adjustments */
+        @media (min-width: 600px) {
+            .module-grid {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 800px;
+                margin: 0 auto;
+            }
+            header h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Restaurant POS</h1>
+    </header>
+
+    <div class="user-info">
+        <h3>እንኳን ደህና መጡ፣ Manager</h3>
+        <span class="role-badge">Role: {{ role }}</span>
+    </div>
+
+    <h2 style="padding-left: 20px; font-size: 1.2rem; color: #666;">የስርዓቱ ክፍሎች (Modules)</h2>
+
+    <ul class="module-grid">
+        <li><a href="/add_menu">Add Menu</a></li>
+        <li><a href="/menu">View Menu</a></li>
+        <li><a href="/pos">POS System</a></li>
+        <li><a href="/kds">Kitchen (KDS)</a></li>
+        <li><a href="/payment">Payment</a></li>
+        <li><a href="/report">Reports</a></li>
+        <li><a href="/staff_management">Add Staff</a></li>
+        <li><a href="/check_status">Status</a></li>
+    </ul>
+    
+    <div class="logout-container">
+        <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+
+</body>
+</html>
+
+
+
+
+
+<!--
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Dashboard</title>
+</head>
+<body>
+
+    <h1>Restaurant POS System Dashboard</h1>
+
+    <h3>Welcome Manager</h3>
+    <p>Role: {{ role }}</p>
+
+    <hr>
+
+    <h2>System Modules</h2>
+
+    <ul>
+        <li><a href="/add_menu">Add Menu Items</a></li>
+        <li><a href="/menu">View Menu</a></li>
+        <li><a href="/pos">Open POS System</a></li>
+        <li><a href="/kds">Kitchen Display System</a></li>
+        <li><a href="/payment">Payment Processing</a></li>
+        <li><a href="/report">Sales Reports</a></li>
+        <li><a href="/createacc">create new staff Account</a></li>
+        <li><a href="/status">status</a></li>
+    </ul>
+
+    <hr>
+
+    <a href="/logout">Logout</a>
+
+</body>
+</html>
+-->

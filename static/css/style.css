@@ -1,0 +1,39 @@
+/* General */
+body {
+    background-color: #f5f7fa;
+    font-family: Arial, sans-serif;
+}
+
+/* Card styling */
+.card {
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* Tables */
+.table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+/* Forms */
+input, select {
+    border-radius: 8px !important;
+}
+
+/* Status highlight */
+.status-box {
+    padding: 15px;
+    border-radius: 10px;
+    background-color: #e9f7ef;
+    border: 1px solid #28a745;
+    font-weight: bold;
+}
+
+/* Message */
+.message-success {
+    color: green;
+    font-weight: bold;
+    margin-bottom: 10px;
+}

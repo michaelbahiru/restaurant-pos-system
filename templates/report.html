@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Report</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px; /* Limits width on desktop, full width on mobile */
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            font-size: 1.5rem;
+        }
+
+        h3 {
+            margin-top: 25px;
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+
+        /* Metric Styling */
+        p {
+            font-size: 1.1rem;
+            margin: 15px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        strong {
+            color: #555;
+        }
+
+        /* List Styling */
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f9f9f9;
+            margin-bottom: 8px;
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+        }
+
+        /* Highlighting the Revenue */
+        .revenue-value {
+            color: #27ae60;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Daily Sales Report</h2>
+
+    <p><strong>Total Revenue:</strong> <span class="revenue-value">${{ total_revenue }}</span></p>
+    <p><strong>Transactions:</strong> <span>{{ total_transactions }}</span></p>
+
+    <h3>Payment Breakdown</h3>
+    <ul>
+        <li>
+            <span>Cash</span>
+            <span>{{ cash_total }}</span>
+        </li>
+        <li>
+            <span>Card</span>
+            <span>{{ card_total }}</span>
+        </li>
+    </ul>
+</div>
+
+</body>
+</html>
+
+
+
+
+<!--
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Daily Report</title>
+</head>
+<body>
+
+<h2>Daily Sales Report</h2>
+
+<p><strong>Total Revenue:</strong> {{ total_revenue }}</p>
+<p><strong>Total Transactions:</strong> {{ total_transactions }}</p>
+
+<h3>Payment Breakdown</h3>
+<ul>
+    <li>Cash: {{ cash_total }}</li>
+    <li>Card: {{ card_total }}</li>
+</ul>
+
+</body>
+</html>
+-->

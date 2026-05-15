@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Order Success{% endblock %}
+
+{% block content %}
+
+<div class="card p-4 text-center">
+
+    <h2 class="text-success mb-3">✅ Order Submitted Successfully!</h2>
+
+    <p>Your Order ID is:</p>
+    <h3 class="mb-4">{{ order_id }}</h3>
+
+    <div class="d-flex justify-content-center gap-3">
+
+        <a href="/menu" class="btn btn-primary">
+            🍽 Back to Menu
+        </a>
+
+        <a href="/check_status?order_id={{ order_id }}" class="btn btn-success">
+            📦 Check Order Status
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

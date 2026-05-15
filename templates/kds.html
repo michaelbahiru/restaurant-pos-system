@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Display</title>
+    <style>
+        :root {
+            --pending: #f1c40f;
+            --progress: #3498db;
+            --ready: #2ecc71;
+            --bg: #121212; /* አይን እንዳይዝል ጥቁር ዳራ (Dark mode) ይመረጣል */
+            --card-bg: #1e1e1e;
+            --text: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 15px;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--ready);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        /* Grid Layout: በታብሌት 2 ወይም 3 ኦርደር ጎን ለጎን፣ በሞባይል 1 እንዲታይ */
+        .orders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .order-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 8px solid var(--pending); /* Default status color */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* ኦርደሩ ያለበት ደረጃ ላይ ተመስርቶ የቀለም ለውጥ */
+        .order-card[data-status="Ready"] { border-left-color: var(--ready); }
+        .order-card[data-status="In Progress"] { border-left-color: var(--progress); }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .order-header h3 { margin: 0; font-size: 1.2rem; }
+        .table-badge {
+            background: #444;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        li {
+            padding: 8px 0;
+            border-bottom: 1px solid #2a2a2a;
+            font-size: 1.1rem;
+        }
+
+        .item-note {
+            display: block;
+            font-size: 0.9rem;
+            color: #aaa;
+            font-style: italic;
+        }
+
+        /* Form styling */
+        form {
+            display: flex;
+            gap: 10px;
+        }
+
+        select {
+            flex-grow: 1;
+            padding: 12px;
+            background: #333;
+            color: white;
+            border: 1px solid #444;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        button {
+            padding: 12px 20px;
+            background: var(--ready);
+            color: black;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        /* ለሞባይል ማስተካከያ */
+        @media (max-width: 400px) {
+            .orders-grid { grid-template-columns: 1fr; }
+            .order-header h3 { font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Kitchen Display System</h2>
+
+    <div class="orders-grid">
+    {% for order in orders %}
+    <div class="order-card" data-status="{{ order.status }}">
+        
+        <div class="order-header">
+            <h3>Order #{{ order.order_id }}</h3>
+            <span class="table-badge">Table {{ order.table_number }}</span>
+        </div>
+
+        <p>Status: <strong>{{ order.status }}</strong></p>
+
+        <ul>
+        {% for item in order['items'] %}
+            <li>
+                <strong>{{ item[0] }} x {{ item[1] }}</strong>
+                {% if item[2] %}
+                <span class="item-note">📝 {{ item[2] }}</span>
+                {% endif %}
+            </li>
+        {% endfor %}
+        </ul>
+
+        <form method="POST" action="/update_status">
+            <input type="hidden" name="order_id" value="{{ order.order_id }}">
+            <select name="status">
+                <option {% if order.status == 'Pending' %}selected{% endif %}>Pending</option>
+                <option {% if order.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option {% if order.status == 'Ready' %}selected{% endif %}>Ready</option>
+            </select>
+            <button type="submit">Update</button>
+        </form>
+
+    </div>
+    {% endfor %}
+</div>
+
+</body>
+</html>
+
+
+
+
+<!--
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kitchen Display</title>
+</head>
+<body>
+
+<h2>Kitchen Display System</h2>
+
+{% for order in orders %}
+<div style="border:1px solid black; padding:10px; margin:10px;">
+    
+    <h3>Order #{{ order[0] }} | Table {{ order[2] }}</h3>
+    <p>Status: {{ order[3] }}</p>
+
+    <ul>
+    {% for item in order[6] %}
+        <li>
+            {{ item[1] }} x{{ item[2] }} 
+            ({{ item[4] }})
+        </li>
+    {% endfor %}
+    </ul>
+
+    <form method="POST" action="/update_status">
+        <input type="hidden" name="order_id" value="{{ order[0] }}">
+        <select name="status">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Ready</option>
+        </select>
+        <button type="submit">Update</button>
+    </form>
+
+</div>
+{% endfor %}
+
+</body>
+</html>
+-->

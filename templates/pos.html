@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waiter POS System</title>
+    <style>
+        :root {
+            --primary: #2980b9;
+            --secondary: #27ae60;
+            --bg: #f8f9fa;
+            --card: #ffffff;
+            --text: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        h2, h3 { margin: 10px 0; }
+
+        /* Main Layout */
+        .pos-container {
+            display: grid;
+            grid-template-columns: 1fr 350px; /* በታብሌት ሜኑ በግራ፣ ኦርደር በቀኝ */
+            gap: 20px;
+            padding: 20px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            background: var(--card);
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .item-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .item-card {
+            background: var(--card);
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee;
+        }
+
+        .price-tag {
+            color: var(--secondary);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin: 5px 0;
+        }
+
+        /* Order/Cart Section */
+        .cart-section {
+            background: var(--card);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ddd;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            list-style: none;
+            padding: 0;
+        }
+
+        .cart-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            font-size: 0.9rem;
+        }
+
+        /* Inputs & Buttons */
+        input, select {
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-add { background: var(--secondary); width: 100%; }
+        .btn-finish { background: var(--primary); width: 100%; margin-top: 10px; font-size: 1.1rem; }
+
+        button:active { transform: scale(0.98); opacity: 0.9; }
+
+        /* Responsive - ሞባይል ሲሆን ኦርደሩን ከታች ማድረግ */
+        @media (max-width: 850px) {
+            .pos-container {
+                grid-template-columns: 1fr;
+                overflow-y: auto;
+            }
+            .cart-section {
+                margin-top: 20px;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>Waiter POS System</h2>
+    </header>
+
+    <div class="pos-container">
+        
+        <!-- Menu Side -->
+        <div class="menu-section">
+            <form method="GET" class="filter-bar">
+                <select name="category" style="flex: 1; margin: 0;">
+                    <option value="">All Categories</option>
+                    <option value="Main">Main</option>
+                    <option value="Appetizer">Appetizer</option>
+                    <option value="Side Dishes">Side Dishes</option>
+                    <option value="Cakes">Cakes</option>
+                    <option value="Desserts">Desserts</option>
+                    <option value="Drinks">Drinks</option>
+                    <option value="Hot Drinks">Hot Drinks</option>
+                </select>
+                <button type="submit">Filter</button>
+            </form>
+            <a href="/check_status" 
+            style="display: block; 
+            width: 90%; 
+            max-width: 300px; 
+          margin: 10px auto; 
+          padding: 15px 20px; 
+          background-color: #007bff; 
+          color: white; 
+          text-align: center; 
+          text-decoration: none; 
+          border-radius: 8px; 
+          font-family: sans-serif; 
+          font-weight: bold; 
+          box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+          box-sizing: border-box;">
+          Check Order Status</a>
+
+
+
+          <a href="/payment" 
+            style="display: block; 
+            width: 90%; 
+            max-width: 300px; 
+          margin: 10px auto; 
+          padding: 15px 20px; 
+          background-color: #007bff; 
+          color: white; 
+          text-align: center; 
+          text-decoration: none; 
+          border-radius: 8px; 
+          font-family: sans-serif; 
+          font-weight: bold; 
+          box-shadow: 0 2px 5px rgba(0,0,0,0.2); 
+          box-sizing: border-box;">
+          Go to Payment</a>
+          
+            <div class="item-grid">
+                {% for item in items %}
+                <div class="item-card">
+                    <strong>{{ item[1] }}</strong>
+                    <small style="color: #666;">{{ item[2] }}</small>
+                    <div class="price-tag">{{ item[4] }} ETB</div>
+
+                    <form method="POST" style="display: flex; flex-direction: column;">
+                        <input type="hidden" name="menu_item_id" value="{{ item[0] }}">
+                        
+                        <div style="display: flex; gap: 5px;">
+                            <input type="number" name="quantity" value="1" min="1" style="width: 60px;">
+                            <input type="text" name="notes" placeholder="Notes" style="flex: 1;">
+                        </div>
+                        
+                        <button type="submit" class="btn-add">Add +</button>
+                    </form>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+
+
+        <!-- Cart Side -->
+<div class="cart-section">
+
+    <h3>Current Order</h3>
+
+    {% if cart %}
+
+    <div class="cart-items">
+
+        {% for item in cart %}
+
+        <div class="cart-item"
+             style="
+             margin-bottom: 15px;
+             border-bottom: 1px solid #ddd;
+             padding-bottom: 10px;
+             ">
+
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+
+                <div>
+
+                    <strong>{{ item.name }}</strong>
+                    x {{ item.quantity }}
+
+                    <div style="color: var(--secondary);">
+                        {{ item.price * item.quantity }} ETB
+                    </div>
+
+                    {% if item.notes %}
+                    <small>(📝 {{ item.notes }})</small>
+                    {% endif %}
+
+                </div>
+
+                <!-- REMOVE BUTTON -->
+                <a href="/remove_from_pos_cart/{{ loop.index0 }}"
+                   style="
+                   background: red;
+                   color: white;
+                   padding: 6px 10px;
+                   border-radius: 5px;
+                   text-decoration: none;
+                   font-weight: bold;
+                   ">
+                    ✖
+                </a>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div style="border-top: 2px solid #eee; padding-top: 15px;">
+
+        <div style="
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        ">
+            <span>Total:</span>
+            <strong>{{ total }} ETB</strong>
+        </div>
+
+        <form method="POST" action="/submit_pos_order">
+
+            <label>Table Number:</label>
+
+            <input type="number"
+                   name="table_number"
+                   required
+                   style="width: 100%; box-sizing: border-box;">
+
+            <button type="submit" class="btn-finish">
+                Finish Order
+            </button>
+
+        </form>
+
+    </div>
+
+    {% else %}
+
+    <p style="text-align: center; color: #999; margin-top: 50px;">
+        No items added yet.
+    </p>
+
+    {% endif %}
+
+</div>
+    
+
+    </div>
+
+</body>
+</html>
+
+
+
+
+<!--
+<!DOCTYPE html>
+<html>
+<head>
+    <title>POS System</title>
+</head>
+<body>
+
+<h2>Waiter POS System</h2>
+
+<h3>Filter by Category</h3>
+
+<form method="GET">
+    <select name="category">
+        <option value="">All</option>
+        <option value="Main">Main</option>
+        <option value="Drinks">Drinks</option>
+        <option value="Cakes">Cakes</option>
+        <option value="Appetizer">Appetizer</option>
+    </select>
+
+    <button type="submit">Filter</button>
+</form>
+
+<hr>
+
+<h3>Available Items</h3>
+
+{% for item in items %}
+<div style="border:1px solid black; padding:10px; margin:10px;">
+
+    <strong>{{ item[1] }}</strong><br>
+    {{ item[2] }}<br>
+    Category: {{ item[3] }}<br>
+    Price: {{ item[4] }} ETB
+
+    <form method="POST">
+        <input type="hidden" name="menu_item_id" value="{{ item[0] }}">
+
+        Quantity:
+        <input type="number" name="quantity" value="1"><br><br>
+
+        Notes:
+        <input type="text" name="notes"
+               placeholder="e.g. No onion"><br><br>
+
+        <button type="submit">Add to Order</button>
+    </form>
+
+</div>
+{% endfor %}
+
+<hr>
+
+<h3>Current Order</h3>
+
+{% if cart %}
+<ul>
+    {% for item in cart %}
+    <li>
+        {{ item.name }}
+        x{{ item.quantity }}
+        -
+        {{ item.price * item.quantity }} ETB
+        ({{ item.notes }})
+    </li>
+    {% endfor %}
+</ul>
+
+<p><strong>Total: {{ total }} ETB</strong></p>
+
+<form method="POST" action="/submit_pos_order">
+    Table Number:
+    <input type="number" name="table_number" required>
+
+    <button type="submit">
+        Finish Order
+    </button>
+</form>
+
+{% else %}
+<p>No items added</p>
+{% endif %}
+
+</body>
+</html>
+-->
